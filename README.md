@@ -58,6 +58,29 @@ XHS-collection-skill/
 | RapidOCR | `rapidocr_onnxruntime` |
 | Feishu connector | authorized (`lark-cli`), only for Feishu doc delivery |
 
+## 🚀 One-Line Install（丢给 AI 自动安装）
+
+把下面这段**整段复制**，直接发给你的 AI 助手（WorkBuddy / Claude Code 等），它会自动完成全部安装：
+
+```text
+请帮我安装"小红书采集工具包 XHS Collection Skill"（GitHub: https://github.com/Car-Ox/XHS-collection-skill）。按顺序执行：
+
+1. 克隆仓库：git clone https://github.com/Car-Ox/XHS-collection-skill
+2. 把仓库里的 skill-web-access/ 整个目录复制到本机技能目录：
+   - Windows：C:\Users\<你的用户名>\.workbuddy\skills\web-access\
+   - macOS / Linux：~/.workbuddy/skills/web-access/
+3. 浏览器准备（二选一，需保持小红书已登录）：
+   - 打开 chrome://inspect/#remote-debugging 并勾选"允许对此浏览器实例进行远程调试"；或
+   - 用 chrome --remote-debugging-port=9222 重启 Chrome
+4. 安装中文 OCR 依赖（独立虚拟环境）：
+   python -m venv .venv
+   Windows 执行：.venv\Scripts\pip install rapidocr_onnxruntime
+   macOS/Linux 执行：.venv/bin/pip install rapidocr_onnxruntime
+5. 验证浏览器连接：node skill-web-access/scripts/check-deps.mjs（应返回 exit 0）
+
+装好后，告诉我如何用 scripts/xhs_harvest.py 开始采集。
+```
+
 ## Installation
 
 ```bash
